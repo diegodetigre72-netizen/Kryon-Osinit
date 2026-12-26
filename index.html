@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRYON OSINT · Consola</title>
+<style>
+  :root{--bg:#020914;--panel:rgba(6,28,52,.82);--cyan:#19b7e6;--blue:#0b4f8a;--text:#e8f6ff;--muted:#9fc7dd;--line:rgba(25,183,230,.35)}
+  *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 50% 0,#0b355c 0,#020914 55%);color:var(--text);min-height:100vh}
+  header{padding:28px 20px 10px;text-align:center} h1{margin:0;font-size:42px;letter-spacing:4px} .sub{color:var(--muted);margin-top:6px}
+  .rings{width:190px;height:190px;margin:22px auto;position:relative;border:2px solid var(--line);border-radius:50%;animation:pulse 2.4s infinite}
+  .rings:before,.rings:after{content:"";position:absolute;inset:24px;border:2px dashed rgba(25,183,230,.55);border-radius:50%;animation:spin 9s linear infinite}
+  .rings:after{inset:52px;animation-direction:reverse}.core{position:absolute;inset:74px;background:radial-gradient(circle,#bdf3ff,#19b7e6 45%,transparent 72%);border-radius:50%}
+  @keyframes spin{to{transform:rotate(360deg)}} @keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(25,183,230,.0)}50%{box-shadow:0 0 42px rgba(25,183,230,.45)}}
+  .panel{max-width:1120px;margin:0 auto 18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .grid{display:grid;grid-template-columns:1.2fr .8fr 1.4fr auto;gap:10px} label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  input{width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#031426;color:var(--text);outline:none}
+  button{align-self:end;padding:13px 22px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:white;font-weight:bold;cursor:pointer}
+  .status{color:var(--muted);margin-top:12px;min-height:20px}.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1120px;margin:0 auto 28px;padding:0 0 10px}
+  .module{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:150px}.module h2{margin:0 0 10px;font-size:17px;color:#bdf3ff}
+  .result{border-top:1px solid rgba(255,255,255,.08);padding:10px 0}.result:first-of-type{border-top:0}.result a{color:white;font-weight:bold;text-decoration:none}.result a:hover{text-decoration:underline}
+  .meta{color:var(--cyan);font-size:12px;margin:3px 0}.desc{color:#d7edf8;font-size:13px;line-height:1.4}.empty{color:var(--muted);font-size:13px}
+  .note{max-width:1120px;margin:0 auto 30px;color:var(--muted);font-size:13px;line-height:1.5;padding:0 4px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>KRYON OSINT</h1>
+  <div class="sub">Consola de auditoría de fuentes públicas</div>
+  <div class="rings"><div class="core"></div></div>
+</header>
+<section class="panel">
+  <div class="grid">
+    <div><label>Nombre y apellido</label><input id="nombre" placeholder="Nombre y apellido"></div>
+    <div><label>Dato extra</label><input id="extra" placeholder="Ciudad, empresa o rubro"></div>
+    <div><label>URL del motor</label><input id="motor" placeholder="https://tu-motor.onrender.com"></div>
+    <button id="buscar">BUSCAR</button>
+  </div>
+  <div class="status" id="status">Conectá el motor desplegado y hacé la primera búsqueda.</div>
+</section>
+<main class="modules" id="modules"></main>
+<p class="note">Uso responsable: esta consola ordena resultados públicos de la web y muestra la fuente de cada dato. Verificá homónimos antes de sacar conclusiones. No busca contraseñas, datos privados ni ubicaciones en tiempo real.</p>
+<script>
+const categorias = ["Identidad","Redes sociales","Trabajo y empresas","Noticias","Fuentes visuales","Otros resultados"];
+const modules = document.getElementById('modules');
+const statusBox = document.getElementById('status');
+const motorInput = document.getElementById('motor');
+motorInput.value = localStorage.getItem('kryonMotor') || '';
+function renderBase(){
+  modules.innerHTML = categorias.map(c => `<section class="module"><h2>${c}</h2><div class="empty">Esperando búsqueda.</div></section>`).join('');
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function render(data){
+  const grupos = data.grupos || {};
+  modules.innerHTML = categorias.map(c => {
+    const items = grupos[c] || [];
+    const body = items.length ? items.map(r => `<div class="result"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titulo)}</a><div class="meta">${esc(r.fuente)}</div><div class="desc">${esc(r.descripcion)}</div></div>`).join('') : '<div class="empty">Sin resultados públicos en este módulo.</div>';
+    return `<section class="module"><h2>${c}</h2>${body}</section>`;
+  }).join('');
+}
+async function buscar(){
+  const nombre = document.getElementById('nombre').value.trim();
+  const extra = document.getElementById('extra').value.trim();
+  const motor = motorInput.value.trim().replace(/\/$/,'');
+  if(!nombre){statusBox.textContent='Escribí un nombre para buscar.';return;}
+  if(!motor){statusBox.textContent='Falta la URL del motor. Desplegá el ZIP en Render y pegá acá la URL.';return;}
+  localStorage.setItem('kryonMotor', motor);
+  statusBox.textContent='Escaneando fuentes públicas...';
+  try{
+    const url = `${motor}/buscar?nombre=${encodeURIComponent(nombre)}&extra=${encodeURIComponent(extra)}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || 'El motor respondió con error.');
+    render(data);
+    statusBox.textContent = `Búsqueda completa: ${data.total || 0} resultados públicos ordenados por módulo.`;
+  }catch(e){
+    statusBox.textContent = 'No se pudo conectar con el motor: ' + e.message;
+  }
+}
+document.getElementById('buscar').addEventListener('click', buscar);
+document.addEventListener('keydown', e => { if(e.key === 'Enter') buscar(); });
+renderBase();
+</script>
+</body>
+</html>
