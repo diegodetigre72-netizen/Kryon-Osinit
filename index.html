@@ -37,7 +37,7 @@
     <div><label>URL del motor</label><input id="motor" placeholder="https://tu-motor.onrender.com"></div>
     <button id="buscar">BUSCAR</button>
   </div>
-  <div class="status" id="status">Conectá el motor desplegado y hacé la primera búsqueda.</div>
+  <div class="status" id="status">Motor conectado. Escribí nombre, dato extra y tocá BUSCAR.</div>
 </section>
 <main class="modules" id="modules"></main>
 <p class="note">Uso responsable: esta consola ordena resultados públicos de la web y muestra la fuente de cada dato. Verificá homónimos antes de sacar conclusiones. No busca contraseñas, datos privados ni ubicaciones en tiempo real.</p>
@@ -46,7 +46,7 @@ const categorias = ["Identidad","Redes sociales","Trabajo y empresas","Noticias"
 const modules = document.getElementById('modules');
 const statusBox = document.getElementById('status');
 const motorInput = document.getElementById('motor');
-motorInput.value = localStorage.getItem('kryonMotor') || '';
+motorInput.value = localStorage.getItem('kryonMotor') || (location.hostname.endsWith('onrender.com') ? location.origin : '');
 function renderBase(){
   modules.innerHTML = categorias.map(c => `<section class="module"><h2>${c}</h2><div class="empty">Esperando búsqueda.</div></section>`).join('');
 }

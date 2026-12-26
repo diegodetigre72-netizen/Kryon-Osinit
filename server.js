@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 
 const app = express();
 app.use(cors());
@@ -49,12 +50,17 @@ async function buscarTavily(query) {
   return data.results || [];
 }
 
+app.get('/consola', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
 app.get('/', (req, res) => {
   res.json({
     ok: true,
     servicio: 'KRYON OSINT MOTOR',
     proveedor: 'Tavily',
     apiConfigurada: Boolean(TAVILY_API_KEY),
+    consola: '/consola',
     uso: '/buscar?nombre=Nombre%20Apellido&extra=Ciudad'
   });
 });
