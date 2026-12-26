@@ -1,23 +1,23 @@
-# KRYON OSINT MOTOR · Tavily
+# KRYON OSINT v3 · Decisión y evidencia
 
-Motor para buscar fuentes públicas en la web y devolver resultados ordenados por módulos para la consola Kryon OSINT.
+Reemplaza la v2. No promete bases privadas: convierte fuentes públicas en una decisión revisable.
 
-## Puesta en marcha
+## Qué agrega
+- Semáforo por uso: seguridad, RRHH, proveedor, cliente a crédito o empresa.
+- Evidencia clave con fuente, fragmento, fecha, confianza y motivos.
+- Anti-homónimo: confirmar o descartar resultados.
+- Legajo con consentimiento: checklist, fechas y pedido de documentos para copiar.
+- Memoria propia en el navegador: cruces con casos anteriores.
+- Grafo de vínculos y alertas definidas para monitorear.
+- Exportación de informe JSON con decisiones humanas y legajo.
 
-1. Subir esta carpeta a un repositorio de GitHub.
-2. En Render crear un Web Service conectado a ese repositorio.
-3. En Render, en Environment, agregar la variable `TAVILY_API_KEY` con tu clave de Tavily.
-4. Abrir la URL de Render. Debe responder que KRYON OSINT MOTOR está vivo y que la API está configurada.
-5. Probar una búsqueda:
+## Subida
+1. Descomprimir el ZIP.
+2. Subir a GitHub el contenido: server.js, package.json, render.yaml, index.html y carpeta public.
+3. En Render mantener TAVILY_API_KEY en Environment. No pegar la clave en el código.
+4. Esperar el deploy y abrir /consola.
 
-`/buscar?nombre=Nombre%20Apellido&extra=Ciudad`
+## Prueba
+/buscar?nombre=Nombre%20Apellido&extra=Ciudad&uso=seguridad
 
-6. Abrir la consola HTML y pegar la URL del motor.
-
-## Créditos
-
-Cada búsqueda completa hace 4 consultas básicas a Tavily. Con 1.000 créditos mensuales alcanza para unas 250 búsquedas completas.
-
-## Alcance
-
-Ordena resultados públicos con su fuente. No busca contraseñas, datos privados, IP domiciliaria ni ubicación en tiempo real.
+Antecedentes penales: solo certificado aportado por la persona y menciones públicas verificables.

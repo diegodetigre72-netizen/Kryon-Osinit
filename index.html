@@ -1,86 +1,99 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KRYON OSINT · Consola</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRYON OSINT · Decisión y evidencia</title>
 <style>
-  :root{--bg:#020914;--panel:rgba(6,28,52,.82);--cyan:#19b7e6;--blue:#0b4f8a;--text:#e8f6ff;--muted:#9fc7dd;--line:rgba(25,183,230,.35)}
-  *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 50% 0,#0b355c 0,#020914 55%);color:var(--text);min-height:100vh}
-  header{padding:28px 20px 10px;text-align:center} h1{margin:0;font-size:42px;letter-spacing:4px} .sub{color:var(--muted);margin-top:6px}
-  .rings{width:190px;height:190px;margin:22px auto;position:relative;border:2px solid var(--line);border-radius:50%;animation:pulse 2.4s infinite}
-  .rings:before,.rings:after{content:"";position:absolute;inset:24px;border:2px dashed rgba(25,183,230,.55);border-radius:50%;animation:spin 9s linear infinite}
-  .rings:after{inset:52px;animation-direction:reverse}.core{position:absolute;inset:74px;background:radial-gradient(circle,#bdf3ff,#19b7e6 45%,transparent 72%);border-radius:50%}
-  @keyframes spin{to{transform:rotate(360deg)}} @keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(25,183,230,.0)}50%{box-shadow:0 0 42px rgba(25,183,230,.45)}}
-  .panel{max-width:1120px;margin:0 auto 18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-  .grid{display:grid;grid-template-columns:1.2fr .8fr 1.4fr auto;gap:10px} label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-  input{width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#031426;color:var(--text);outline:none}
-  button{align-self:end;padding:13px 22px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:white;font-weight:bold;cursor:pointer}
-  .status{color:var(--muted);margin-top:12px;min-height:20px}.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1120px;margin:0 auto 28px;padding:0 0 10px}
-  .module{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:150px}.module h2{margin:0 0 10px;font-size:17px;color:#bdf3ff}
-  .result{border-top:1px solid rgba(255,255,255,.08);padding:10px 0}.result:first-of-type{border-top:0}.result a{color:white;font-weight:bold;text-decoration:none}.result a:hover{text-decoration:underline}
-  .meta{color:var(--cyan);font-size:12px;margin:3px 0}.desc{color:#d7edf8;font-size:13px;line-height:1.4}.empty{color:var(--muted);font-size:13px}
-  .note{max-width:1120px;margin:0 auto 30px;color:var(--muted);font-size:13px;line-height:1.5;padding:0 4px}
-  @media(max-width:820px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
-</style>
-</head>
-<body>
-<header>
-  <h1>KRYON OSINT</h1>
-  <div class="sub">Consola de auditoría de fuentes públicas</div>
-  <div class="rings"><div class="core"></div></div>
-</header>
-<section class="panel">
-  <div class="grid">
-    <div><label>Nombre y apellido</label><input id="nombre" placeholder="Nombre y apellido"></div>
-    <div><label>Dato extra</label><input id="extra" placeholder="Ciudad, empresa o rubro"></div>
-    <div><label>URL del motor</label><input id="motor" placeholder="https://tu-motor.onrender.com"></div>
-    <button id="buscar">BUSCAR</button>
-  </div>
-  <div class="status" id="status">Motor conectado. Escribí nombre, dato extra y tocá BUSCAR.</div>
-</section>
+:root{--bg:#020914;--panel:rgba(6,28,52,.86);--cyan:#19b7e6;--blue:#0b4f8a;--text:#e8f6ff;--muted:#9fc7dd;--line:rgba(25,183,230,.35);--green:#22c55e;--yellow:#eab308;--red:#ef4444;--gray:#94a3b8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 50% 0,#0b355c 0,#020914 55%);color:var(--text);min-height:100vh}
+header{padding:26px 20px 8px;text-align:center}h1{margin:0;font-size:42px;letter-spacing:4px}.sub{color:var(--muted);margin-top:6px}
+.rings{width:170px;height:170px;margin:20px auto;position:relative;border:2px solid var(--line);border-radius:50%;animation:pulse 2.4s infinite}.rings:before,.rings:after{content:"";position:absolute;inset:22px;border:2px dashed rgba(25,183,230,.55);border-radius:50%;animation:spin 9s linear infinite}.rings:after{inset:48px;animation-direction:reverse}.core{position:absolute;inset:66px;background:radial-gradient(circle,#bdf3ff,#19b7e6 45%,transparent 72%);border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(25,183,230,0)}50%{box-shadow:0 0 42px rgba(25,183,230,.45)}}
+.panel{max-width:1180px;margin:0 auto 16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:1.2fr .8fr .8fr 1.2fr auto;gap:10px}label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+input,select{width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#031426;color:var(--text);outline:none}
+button{padding:11px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:white;font-weight:bold;cursor:pointer}button.secondary{background:#062a47;border:1px solid var(--line);padding:7px 10px;font-size:12px}
+.status{color:var(--muted);margin-top:12px;min-height:20px}.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;max-width:1180px;margin:0 auto 28px;padding:0 10px}
+.module{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:150px}.module.wide{grid-column:span 2}.module h2{margin:0 0 10px;font-size:17px;color:#bdf3ff}
+.result{border-top:1px solid rgba(255,255,255,.08);padding:10px 0}.result:first-of-type{border-top:0}.result a{color:white;font-weight:bold;text-decoration:none}.meta{color:var(--cyan);font-size:12px;margin:3px 0}.desc{color:#d7edf8;font-size:13px;line-height:1.45}.empty{color:var(--muted);font-size:13px;line-height:1.45}
+.badge{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:#bdf3ff;margin:2px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:12px;color:#d7edf8}
+.decision{border-radius:14px;padding:14px;border:1px solid var(--line)}.decision.verde{border-color:var(--green)}.decision.amarillo{border-color:var(--yellow)}.decision.rojo{border-color:var(--red)}.decision.gris{border-color:var(--gray)}.decision strong{font-size:19px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.photo{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#031426}.photo img{width:100%;height:92px;object-fit:cover;display:block}.photo span{display:block;font-size:10px;color:var(--muted);padding:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.data{border-top:1px solid rgba(255,255,255,.08);padding:8px 0;font-size:13px}.data a{color:var(--cyan);text-decoration:none}.check{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13px}.check input{width:auto;margin-top:2px}.check input[type=date]{width:150px;margin-left:auto;padding:6px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.note{max-width:1180px;margin:0 auto 30px;color:var(--muted);font-size:13px;line-height:1.5;padding:0 14px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.module.wide{grid-column:span 1}h1{font-size:32px}}
+</style></head><body>
+<header><h1>KRYON OSINT</h1><div class="sub">Decisión, evidencia y legajo de fuentes públicas</div><div class="rings"><div class="core"></div></div></header>
+<section class="panel"><div class="grid">
+<div><label>Nombre o empresa</label><input id="nombre" placeholder="Nombre y apellido o razón social"></div>
+<div><label>Dato extra</label><input id="extra" placeholder="Ciudad, empresa o rubro"></div>
+<div><label>Uso</label><select id="uso"><option value="seguridad">Seguridad privada</option><option value="rrhh">Selección RRHH</option><option value="proveedor">Proveedor</option><option value="cliente">Cliente a crédito</option><option value="empresa">Empresa o socio</option></select></div>
+<div><label>URL del motor</label><input id="motor" placeholder="https://kryon-osint-motor.onrender.com"></div>
+<button id="buscar">ANALIZAR</button></div>
+<div class="status" id="status">Listo. Elegí el uso: el semáforo cambia según seguridad, RRHH, proveedor, cliente o empresa.</div></section>
 <main class="modules" id="modules"></main>
-<p class="note">Uso responsable: esta consola ordena resultados públicos de la web y muestra la fuente de cada dato. Verificá homónimos antes de sacar conclusiones. No busca contraseñas, datos privados ni ubicaciones en tiempo real.</p>
+<p class="note">Alcance: fuentes públicas, datos comerciales publicados y documentos aportados por la persona. No promete domicilio particular, teléfono personal, DNI, antecedentes penales oficiales ni ubicación en tiempo real. Procesado o imputado no equivale a condenado.</p>
 <script>
-const categorias = ["Identidad","Redes sociales","Trabajo y empresas","Noticias","Fuentes visuales","Otros resultados"];
-const modules = document.getElementById('modules');
-const statusBox = document.getElementById('status');
-const motorInput = document.getElementById('motor');
-motorInput.value = localStorage.getItem('kryonMotor') || (location.hostname.endsWith('onrender.com') ? location.origin : '');
-function renderBase(){
-  modules.innerHTML = categorias.map(c => `<section class="module"><h2>${c}</h2><div class="empty">Esperando búsqueda.</div></section>`).join('');
+const categorias=["Señales adversas públicas","Judicial y edictos","Redes sociales","Trabajo y empresas","Contacto comercial público","Noticias","Identidad","Otros resultados"];
+const modules=document.getElementById('modules'),statusBox=document.getElementById('status'),motorInput=document.getElementById('motor');
+motorInput.value=localStorage.getItem('kryonMotor')||(location.hostname.endsWith('onrender.com')?location.origin:'https://kryon-osint-motor.onrender.com');
+let lastData=null,lastMemoryNote='';
+const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cortar=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n).trim()+'...':s};
+function decisiones(){try{return JSON.parse(localStorage.getItem('kryonDecisiones')||'{}')}catch{return{}}}
+function guardarDecision(url,estado){const d=decisiones();d[(lastData?.consulta?.nombre||'')+'|'+url]=estado;localStorage.setItem('kryonDecisiones',JSON.stringify(d));statusBox.textContent='Marcado como '+estado+'. Queda guardado en este navegador para este caso.'}
+function memoriaPrevia(data){
+  let casos=[];try{casos=JSON.parse(localStorage.getItem('kryonCasos')||'[]')}catch{}
+  const datos=new Set((data.resumen?.datosPublicados||[]).map(d=>String(d.valor).toLowerCase()));
+  const dominios=new Set((data.resultados||[]).filter(r=>r.coincidencia>=45).map(r=>r.fuente));
+  const cruces=[];
+  for(const c of casos){const cd=(c.datos||[]).filter(v=>datos.has(v));const cf=(c.dominios||[]).filter(v=>dominios.has(v));if(cd.length||cf.length)cruces.push({nombre:c.nombre,fecha:c.fecha,datos:cd,fuentes:cf})}
+  const actual={nombre:data.consulta.nombre,extra:data.consulta.extra,uso:data.consulta.uso,fecha:new Date().toISOString(),datos:[...datos],dominios:[...dominios]};
+  casos.unshift(actual);localStorage.setItem('kryonCasos',JSON.stringify(casos.slice(0,80)));
+  return {total:casos.length-1,cruces};
 }
-function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function render(data){
-  const grupos = data.grupos || {};
-  modules.innerHTML = categorias.map(c => {
-    const items = grupos[c] || [];
-    const body = items.length ? items.map(r => `<div class="result"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titulo)}</a><div class="meta">${esc(r.fuente)}</div><div class="desc">${esc(r.descripcion)}</div></div>`).join('') : '<div class="empty">Sin resultados públicos en este módulo.</div>';
-    return `<section class="module"><h2>${c}</h2>${body}</section>`;
-  }).join('');
+function renderBase(){modules.innerHTML=['Decisión por uso','Evidencia clave','Anti-homónimo','Legajo con consentimiento','Memoria propia','Grafo de vínculos','Alertas','Fotos públicas'].map(c=>`<section class="module"><h2>${c}</h2><div class="empty">Esperando análisis.</div></section>`).join('')}
+function resultHtml(r){
+  const d=decisiones()[(lastData?.consulta?.nombre||'')+'|'+r.url];
+  return `<div class="result"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.titulo)}</a>
+  <span class="badge">${r.coincidencia||0}% · ${esc(r.estado||r.etiqueta||'')}</span>${r.riesgo&&r.riesgo.nivel!=='bajo'?`<span class="badge">Riesgo ${esc(r.riesgo.nivel)}</span>`:''}${d?`<span class="badge">${esc(d)}</span>`:''}
+  <div class="meta">${esc(r.fuente)}${r.fechaPublicacion?' · '+esc(r.fechaPublicacion):''}</div><div class="desc">${esc(cortar(r.descripcion,420))}</div>
+  ${r.motivos?`<div class="chips">${r.motivos.map(m=>`<span class="chip">${esc(m)}</span>`).join('')}</div>`:''}
+  <div class="actions"><button class="secondary" onclick="guardarDecision('${esc(r.url)}','confirmado')">Confirmar</button><button class="secondary" onclick="guardarDecision('${esc(r.url)}','descartado')">Descartar homónimo</button></div></div>`;
 }
+function render(data,memoria){
+  lastData=data;const grupos=data.grupos||{},resumen=data.resumen||{},datos=resumen.datosPublicados||[],ubicaciones=resumen.ubicaciones||[],imagenes=data.imagenes||[];
+  const dec=data.decision||{nivel:'gris',titulo:'Motor anterior detectado',uso:'Sin semáforo',razones:['Actualizá server.js a v3 para activar decisión, evidencia, grafo y alertas.'],proximosPasos:[]};
+  const decisionHtml=`<section class="module wide"><h2>Decisión por uso · ${esc(dec.uso||'')}</h2><div class="decision ${esc(dec.nivel)}"><strong>${esc(dec.titulo)}</strong>
+  <div class="chips"><span class="chip">Alta: ${resumen.alta||0}</span><span class="chip">Media: ${resumen.media||0}</span><span class="chip">Homónimo: ${resumen.revisar||0}</span><span class="chip">Adversas: ${resumen.adversas||0}</span><span class="chip">Judiciales: ${resumen.judiciales||0}</span></div>
+  ${(dec.razones||[]).map(r=>`<div class="desc">• ${esc(r)}</div>`).join('')}
+  ${dec.proximosPasos?.length?`<div class="meta">Próximos pasos</div>${dec.proximosPasos.map(r=>`<div class="desc">• ${esc(r)}</div>`).join('')}`:''}
+  <div class="actions"><button class="secondary" onclick="exportarInforme()">Exportar informe JSON</button><button class="secondary" onclick="copiarConsentimiento()">Copiar pedido de documentos</button></div></div></section>`;
+  const evidenciaHtml=`<section class="module wide"><h2>Evidencia clave</h2>${(data.evidencia||[]).length?data.evidencia.slice(0,8).map(e=>`<div class="result"><b>#${e.id} ${esc(e.categoria)}</b><span class="badge">${e.confianza}% · ${esc(e.estado)}</span><div class="meta">${esc(e.fuente)} · consulta ${esc(String(e.fechaConsulta||'').slice(0,10))}</div><div class="desc">${esc(cortar(e.fragmento,360))}</div><div class="chips">${(e.motivos||[]).map(m=>`<span class="chip">${esc(m)}</span>`).join('')}</div><a href="${esc(e.url)}" target="_blank" rel="noopener">Abrir fuente</a></div>`).join(''):'<div class="empty">Sin evidencia estructurada. Actualizá el motor a v3.</div>'}</section>`;
+  const antiHtml=`<section class="module"><h2>Anti-homónimo</h2><div class="empty">Confirmá o descartá cada resultado. KRYON guarda tu criterio en este navegador y el informe exportado incluye esas marcas.</div><div class="chips"><span class="chip">Probable: 70%+</span><span class="chip">A revisar: 45-69%</span><span class="chip">Posible homónimo: menos de 45%</span></div>
+  <div class="meta">Ubicación pública mencionada</div>${ubicaciones.length?`<div class="chips">${ubicaciones.map(u=>`<span class="chip">${esc(u.lugar)} · ${u.menciones}</span>`).join('')}</div>`:'<div class="empty">Sin ubicación pública clara.</div>'}
+  <div class="meta">Datos comerciales publicados</div>${datos.length?datos.map(d=>`<div class="data"><b>${esc(d.valor)}</b><br>${esc(d.tipo)} · <a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.fuente)}</a></div>`).join(''):'<div class="empty">Sin correo, teléfono comercial ni CUIT de empresa publicado.</div>'}</section>`;
+  const checklist=data.checklist||[];
+  const legajoHtml=`<section class="module"><h2>Legajo con consentimiento</h2>${checklist.length?checklist.map((c,i)=>`<label class="check"><input type="checkbox" id="check-${i}"><span>${esc(c.item)}</span><input type="date" id="fecha-${i}" title="Fecha de emisión o vencimiento"></label>`).join(''):'<div class="empty">Sin checklist. Actualizá el motor a v3.</div>'}
+  <div class="meta" style="margin-top:12px">Documentos aportados por la persona</div><input type="file" id="docs" multiple onchange="listarDocs()"><div id="docsList" class="empty">En esta prueba los archivos no se suben al servidor; solo se listan para el legajo.</div></section>`;
+  const memoriaHtml=`<section class="module"><h2>Memoria propia</h2><div class="desc">Casos anteriores guardados en este navegador: <b>${memoria.total}</b></div>
+  ${memoria.cruces.length?memoria.cruces.map(c=>`<div class="data"><b>Cruce con ${esc(c.nombre)}</b><br>${esc(String(c.fecha).slice(0,10))}${c.datos.length?'<br>Datos compartidos: '+esc(c.datos.join(', ')):''}${c.fuentes.length?'<br>Fuentes compartidas: '+esc(c.fuentes.join(', ')):''}</div>`).join(''):'<div class="empty">Sin cruces con casos anteriores todavía. Al analizar más casos, detecta datos comerciales y fuentes repetidas.</div>'}</section>`;
+  const grafo=data.grafo||{nodos:[],enlaces:[]};
+  const grafoHtml=`<section class="module"><h2>Grafo de vínculos</h2>${grafo.nodos.length?`<div class="chips">${grafo.nodos.map(n=>`<span class="chip">${esc(n.tipo)}: ${esc(n.valor)}</span>`).join('')}</div>${grafo.enlaces.slice(0,14).map(e=>`<div class="desc">• ${esc(e.desde)} → ${esc(e.relacion)} → ${esc(e.hacia)}</div>`).join('')}`:'<div class="empty">Sin grafo. Actualizá el motor a v3.</div>'}</section>`;
+  const alertasHtml=`<section class="module"><h2>Alertas para monitorear</h2>${(data.alertas||[]).length?data.alertas.map(a=>`<div class="data"><b>${esc(a.tipo)}</b><br>${esc(a.termino)}</div>`).join(''):'<div class="empty">Sin alertas. Actualizá el motor a v3.</div>'}<div class="empty">En esta prueba quedan definidas las búsquedas; el envío automático requiere tarea programada en el servidor.</div></section>`;
+  const fotosHtml=`<section class="module"><h2>Fotos públicas</h2>${imagenes.length?`<div class="photos">${imagenes.map(i=>`<a class="photo" href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.descripcion)}"><img src="${esc(i.url)}" alt="Foto pública" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display='none'"><span>${esc(i.fuente)}</span></a>`).join('')}</div><div class="empty">Pueden incluir homónimos. Verificá la fuente.</div>`:'<div class="empty">Sin fotos públicas devueltas.</div>'}</section>`;
+  const modulosHtml=categorias.map(c=>{const items=grupos[c]||[];return `<section class="module"><h2>${c}</h2>${items.length?items.map(resultHtml).join(''):'<div class="empty">Sin resultados públicos en este módulo.</div>'}</section>`}).join('');
+  modules.innerHTML=decisionHtml+evidenciaHtml+antiHtml+legajoHtml+memoriaHtml+grafoHtml+alertasHtml+fotosHtml+modulosHtml;
+}
+function listarDocs(){const f=[...document.getElementById('docs').files];document.getElementById('docsList').innerHTML=f.length?f.map(x=>esc(x.name)).join('<br>'):'Sin archivos seleccionados.'}
+function copiarConsentimiento(){const nombre=lastData?.consulta?.nombre||'la persona';const items=(lastData?.checklist||[]).map(c=>'- '+c.item).join('\n');const texto=`Hola ${nombre}. Para completar tu legajo necesitamos que nos compartas, con tu consentimiento, esta documentación:\n${items}\nPodés enviarla por este medio. La usaremos solo para evaluar tu postulación o vínculo comercial.`;navigator.clipboard?.writeText(texto);statusBox.textContent='Pedido de documentos copiado.'}
+function exportarInforme(){if(!lastData)return;const checklist=(lastData.checklist||[]).map((c,i)=>({item:c.item,presentado:document.getElementById('check-'+i)?.checked||false,fecha:document.getElementById('fecha-'+i)?.value||null}));const informe={...lastData,legajo:checklist,decisionesHumanas:decisiones(),exportado:new Date().toISOString()};const blob=new Blob([JSON.stringify(informe,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kryon-informe-'+(lastData.consulta.nombre||'caso').replace(/\s+/g,'-')+'.json';a.click();URL.revokeObjectURL(a.href)}
 async function buscar(){
-  const nombre = document.getElementById('nombre').value.trim();
-  const extra = document.getElementById('extra').value.trim();
-  const motor = motorInput.value.trim().replace(/\/$/,'');
-  if(!nombre){statusBox.textContent='Escribí un nombre para buscar.';return;}
-  if(!motor){statusBox.textContent='Falta la URL del motor. Desplegá el ZIP en Render y pegá acá la URL.';return;}
-  localStorage.setItem('kryonMotor', motor);
-  statusBox.textContent='Escaneando fuentes públicas...';
-  try{
-    const url = `${motor}/buscar?nombre=${encodeURIComponent(nombre)}&extra=${encodeURIComponent(extra)}`;
-    const res = await fetch(url);
-    const data = await res.json();
-    if(!res.ok) throw new Error(data.error || 'El motor respondió con error.');
-    render(data);
-    statusBox.textContent = `Búsqueda completa: ${data.total || 0} resultados públicos ordenados por módulo.`;
-  }catch(e){
-    statusBox.textContent = 'No se pudo conectar con el motor: ' + e.message;
-  }
+  const nombre=document.getElementById('nombre').value.trim(),extra=document.getElementById('extra').value.trim(),uso=document.getElementById('uso').value,motor=motorInput.value.trim().replace(/\/$/,'');
+  if(!nombre){statusBox.textContent='Escribí un nombre o empresa.';return}if(!motor){statusBox.textContent='Falta la URL del motor.';return}
+  localStorage.setItem('kryonMotor',motor);statusBox.textContent='Analizando fuentes públicas y armando decisión...';
+  try{const res=await fetch(`${motor}/buscar?nombre=${encodeURIComponent(nombre)}&extra=${encodeURIComponent(extra)}&uso=${encodeURIComponent(uso)}`);const data=await res.json();if(!res.ok)throw new Error(data.error||'El motor respondió con error.');
+  const memoria=memoriaPrevia(data);render(data,memoria);
+  statusBox.textContent=`Análisis completo: ${data.total||0} resultados. ${data.decision?data.decision.titulo:'Motor anterior: falta actualizar a v3.'}`;
+  }catch(e){statusBox.textContent='No se pudo conectar con el motor: '+e.message}
 }
-document.getElementById('buscar').addEventListener('click', buscar);
-document.addEventListener('keydown', e => { if(e.key === 'Enter') buscar(); });
-renderBase();
-</script>
-</body>
-</html>
+document.getElementById('buscar').addEventListener('click',buscar);document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='SELECT')buscar()});renderBase();
+</script></body></html>
